@@ -12,14 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('properties', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
             // Propriétaire de l'annonce
-            $table->foreignId('user_id')
+            $table->foreignUuid('user_id')
                   ->constrained('users')
                   ->onDelete('cascade');
 
             // Catégorie du bien
-            $table->foreignId('category_id')
+            $table->foreignUuid('category_id')
                 ->constrained('categories')
                 ->onDelete('cascade');
             $table->string('title');
